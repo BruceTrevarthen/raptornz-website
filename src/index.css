@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-raptor-black text-white font-tactical antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-raptor-orange text-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-raptor-orange text-white font-semibold uppercase tracking-wider
+           border-2 border-raptor-orange transition-all duration-300
+           hover:bg-transparent hover:text-raptor-orange
+           active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-transparent text-raptor-orange font-semibold uppercase tracking-wider
+           border-2 border-raptor-orange transition-all duration-300
+           hover:bg-raptor-orange hover:text-white
+           active:scale-95;
+  }
+
+  .card-game {
+    @apply relative overflow-hidden bg-raptor-gray border border-raptor-steel
+           transition-all duration-300
+           hover:border-raptor-orange hover:shadow-lg hover:shadow-raptor-orange/20;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-display font-bold text-white
+           relative inline-block;
+  }
+
+  .section-title::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-raptor-orange to-transparent;
+  }
+
+  .nav-link {
+    @apply text-gray-300 uppercase tracking-wider text-sm font-medium
+           transition-colors duration-200
+           hover:text-raptor-orange;
+  }
+
+  .nav-link.active {
+    @apply text-raptor-orange;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
+  }
+
+  .border-glow {
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.3);
+  }
+
+  .bg-scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.1) 0px,
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-raptor-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-raptor-steel rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-raptor-orange;
+}
